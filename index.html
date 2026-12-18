@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Praise ♡</title>
+
+<style></style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px;
+    overflow-x: hidden;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: clamp(22px, 5vw, 45px);
+}
+
+/* =========================
+   TITLE & TEXT
+========================= */
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(34px, 7vw, 58px);
+}
+
+.subtitle {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.message {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    padding: clamp(17px, 4vw, 25px);
+    font-size: clamp(13px, 2vw, 15px);
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.message strong {
+    font-size: 18px;
+    color: #e77fa8;
+}
+
+/* =========================
+   ANIMALS
+========================= */
+
+.animals {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(5px, 4vw, 25px);
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.animal {
+    font-size: clamp(75px, 17vw, 140px);
+    animation: float 3s ease-in-out infinite;
+}
+
+.cat {
+    animation-delay: -1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    max-width: 100%;
+    min-height: 46px;
+    margin-top: 15px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(110deg, #ff8fb8, #b49af5);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #d78ab455;
+    transition: 0.3s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #d78ab477;
+}
+
+/* =========================
+   HIDDEN MESSAGE
+========================= */
+
+.hidden-message {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: 0.8s ease;
+}
+
+.hidden-message.show {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 20px;
+}
+
+.hidden-message p {
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
+    color: #d477a1;
+    line-height: 1.8;
+}
+
+/* =========================
+   GIFT SECTION
+========================= */
+
+.gift-section {
+    margin-top: 35px;
+}
+
+.gift-btn {
+    background: linear-gradient(120deg, #ff8fb8, #c09afa);
+    font-size: 15px;
+}
+
+.gift-box {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto 10px;
+}
+
+.gift-box.show {
+    display: block;
+    animation: giftAppear 1s ease forwards;
+}
+
+@keyframes giftAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.gift-box .teddy {
+    font-size: clamp(85px, 20vw, 120px);
+    animation: teddyDance 2s ease-in-out infinite;
+}
+
+@keyframes teddyDance {
+    0%, 100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(8deg) translateY(-12px);
+    }
+}
+
+.gift-heart {
+    display: block;
+    font-size: clamp(40px, 12vw, 55px);
+    color: #ff6b9d;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.gift-text {
+    margin-top: 15px;
+    padding: 0 10px;
+    color: #d477a1;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #b18ba3;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    z-index: 10;
+    pointer-events: none;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   SPARKLES
+========================= */
+
+.sparkle {
+    position: absolute;
+    color: #ff8fb8;
+    animation: sparkle 2s infinite;
+}
+
+.s1 {
+    top: 12%;
+    left: 10%;
+}
+
+.s2 {
+    top: 25%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.s3 {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* =========================
+   TABLET & MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 28px 17px;
+        border-radius: 23px;
+    }
+
+    h1 {
+        margin: 12px 0;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .animals {
+        gap: 0;
+        margin: 25px 0;
+    }
+
+    .message {
+        border-radius: 18px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        margin: 10px auto;
+    }
+
+    .gift-section {
+        margin-top: 25px;
+    }
+
+    .gift-text h2 {
+        font-size: 21px;
+    }
+
+    .gift-text p {
+        font-size: 13px;
+    }
+
+    .footer {
+        font-size: 11px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 360px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 23px 12px;
+    }
+
+    .animals {
+        gap: 0;
+    }
+
+    .animal {
+        font-size: 75px;
+    }
+
+    .message {
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">♡</span>
+
+    <p style="letter-spacing:4px;font-size:11px;font-weight:900;">
+        A LITTLE WORLD OF LOVE
+    </p>
+
+    <h1>For Praise ♡</h1>
+
+    <p class="subtitle">
+        A tiny surprise made especially for someone special.
+    </p>
+
+    <div class="animals">
+        <div class="animal">🧸</div>
+        <div class="animal cat">🐱</div>
+    </div>
+
+    <div class="message">
+        <strong>Hi, Praise! ♡</strong>
+        <br><br>
+        I just wanted to remind you how special you are.
+
+        You make ordinary days feel magical,
+        and your presence makes everything a little brighter.
+
+        I hope you always find reasons to smile,
+        even on the hardest days.
+
+        You deserve all the happiness in this world. ♡
+    </div>
+
+    <div class="gift-section">
+
+    <button class="gift-btn" id="giftBtn">
+        🎁 Open Your Gift
+    </button>
+
+    <div class="gift-box" id="giftBox">
+
+        <div class="teddy">🧸</div>
+
+        <span class="gift-heart">♥</span>
+
+        <div class="gift-text">
+            <h2>For My Precious Praise ♡</h2>
+
+            <p>
+                This little teddy is yours.
+                Let it remind you that you are loved,
+                appreciated, and precious.
+            </p>
+
+            <p>
+                A little teddy, carrying
+                a big heart, just for you. 💗
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+    <button id="surpriseBtn">
+        Open your surprise ✨
+    </button>
+
+    <div class="hidden-message" id="hiddenMessage">
+        <p>
+            If I could give you one thing in this world,
+            it would be the ability to see yourself through my eyes.
+
+            Then you'd know just how wonderful you are.
+
+            Sending you endless love and hugs! ♡
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with ♡, just for Praise
+        <br>
+        🧸 + 🐱 = 💗
+    </div>
+
+</div>
+
+<script>
+const button = document.getElementById("surpriseBtn");
+const hiddenMessage = document.getElementById("hiddenMessage");
+
+button.addEventListener("click", () => {
+
+    hiddenMessage.classList.toggle("show");
+
+    button.textContent =
+        hiddenMessage.classList.contains("show")
+        ? "A little more love ♡"
+        : "Open your surprise ✨";
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createFloating, i * 70);
+    }
+});
+
+function createFloating() {
+
+    const element = document.createElement("div");
+
+    element.className = "floating";
+
+    const symbols = ["♡", "♥", "✦", "✧", "🐾"];
+
+    element.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    element.style.left = Math.random() * 100 + "vw";
+
+    element.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    element.style.color =
+        ["#ff8fb8", "#c4a5f5", "#f6a9ca"][
+            Math.floor(Math.random() * 3)
+        ];
+
+    element.style.animationDuration =
+        (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(element);
+
+    setTimeout(() => element.remove(), 7000);
+}
+
+// Automatic floating hearts
+setInterval(() => {
+    if (Math.random() > 0.3) {
+        createFloating();
+    }
+}, 800);
+
+const giftBtn = document.getElementById("giftBtn");
+const giftBox = document.getElementById("giftBox");
+
+giftBtn.addEventListener("click", () => {
+
+    giftBox.classList.toggle("show");
+
+    if (giftBox.classList.contains("show")) {
+
+        giftBtn.textContent = "💗 Close Your Gift";
+
+        for (let i = 0; i < 35; i++) {
+            setTimeout(createFloating, i * 80);
+        }
+
+    } else {
+
+        giftBtn.textContent = "🎁 Open Your Gift";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
